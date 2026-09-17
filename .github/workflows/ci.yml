@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Validate repository structure
         run: python tools/validate_repository.py
+      - name: Validate book-to-code references
+        run: python tools/validate_book_references.py
       - name: Run repository contract tests
         run: python -m unittest discover -s tests -v
 
@@ -36,4 +38,20 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
       - name: Run PHPUnit
+        run: composer test
+
+  magento-module-unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: magento-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - name: Install test dependencies
+        run: composer install --no-interaction --prefer-dist
+      - name: Run Magento module unit tests
         run: composer test

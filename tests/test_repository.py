@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
+import importlib.util
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,13 @@ class RepositoryContractTest(unittest.TestCase):
             ET.parse(path)
         for path in ROOT.rglob("*.json"):
             json.loads(path.read_text())
+
+    def test_book_reference_manifest(self):
+        script = ROOT / "tools/validate_book_references.py"
+        spec = importlib.util.spec_from_file_location("validate_book_references", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual([], module.validate())
 
     def test_repository_contains_no_private_or_employer_identifiers(self):
         forbidden = (

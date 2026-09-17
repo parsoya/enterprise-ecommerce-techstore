@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Book example: TS-INV-01
 namespace Parsoya\InventoryGuard\Plugin;
 use Magento\InventorySalesApi\Api\IsProductSalableInterface;
 final class ProtectRestrictedSku

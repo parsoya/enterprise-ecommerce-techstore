@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Book example: TS-OBS-01
 namespace Parsoya\CheckoutObservability\Model;
 use Parsoya\TechStoreCore\Api\CorrelationContextInterface;
 final class CorrelationContext implements CorrelationContextInterface

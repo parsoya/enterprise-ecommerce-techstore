@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Book example: TS-LAMP-01
 
 use Parsoya\TechStore\Application;
 

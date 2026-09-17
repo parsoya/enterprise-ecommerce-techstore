@@ -1,0 +1,96 @@
+name: Full Magento Open Source validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      magento_version:
+        description: Magento Open Source version to install
+        required: true
+        default: 2.4.8-p4
+
+permissions:
+  contents: read
+
+jobs:
+  install-compile-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: magento
+          MYSQL_USER: magento
+          MYSQL_PASSWORD: magento
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -uroot -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+      opensearch:
+        image: opensearchproject/opensearch:2.19.1
+        env:
+          discovery.type: single-node
+          DISABLE_SECURITY_PLUGIN: "true"
+          OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+        ports:
+          - 9200:9200
+        options: >-
+          --health-cmd="curl -f http://localhost:9200/_cluster/health"
+          --health-interval=15s --health-timeout=10s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: bcmath, curl, dom, gd, intl, mbstring, pdo_mysql, simplexml, soap, sockets, sodium, xsl, zip
+          coverage: none
+      - name: Require Adobe Marketplace credentials
+        env:
+          MAGENTO_PUBLIC_KEY: ${{ secrets.MAGENTO_PUBLIC_KEY }}
+          MAGENTO_PRIVATE_KEY: ${{ secrets.MAGENTO_PRIVATE_KEY }}
+        run: |
+          if [ -z "$MAGENTO_PUBLIC_KEY" ] || [ -z "$MAGENTO_PRIVATE_KEY" ]; then
+            echo "Configure MAGENTO_PUBLIC_KEY and MAGENTO_PRIVATE_KEY repository secrets."
+            exit 1
+          fi
+          composer config --global http-basic.repo.magento.com "$MAGENTO_PUBLIC_KEY" "$MAGENTO_PRIVATE_KEY"
+      - name: Install Magento Open Source
+        run: |
+          composer create-project --no-interaction --repository-url=https://repo.magento.com/ \
+            magento/project-community-edition="${{ inputs.magento_version }}" magento-runtime
+      - name: Copy and enable TechStore modules
+        run: |
+          mkdir -p magento-runtime/app/code
+          cp -R magento/app/code/Parsoya magento-runtime/app/code/
+          cd magento-runtime
+          bin/magento setup:install \
+            --base-url=http://127.0.0.1:8080/ \
+            --db-host=127.0.0.1 --db-name=magento --db-user=magento --db-password=magento \
+            --admin-firstname=Tech --admin-lastname=Store --admin-email=admin@example.test \
+            --admin-user=admin --admin-password='TechStore123!' \
+            --language=en_US --currency=USD --timezone=America/Los_Angeles \
+            --use-rewrites=1 --search-engine=opensearch \
+            --opensearch-host=127.0.0.1 --opensearch-port=9200
+          bin/magento module:enable Parsoya_TechStoreCore Parsoya_ErpPricing \
+            Parsoya_InventoryGuard Parsoya_CheckoutObservability
+          bin/magento setup:upgrade
+      - name: Compile and verify modules
+        run: |
+          cd magento-runtime
+          bin/magento setup:di:compile
+          bin/magento module:status | tee /tmp/module-status.txt
+          for module in Parsoya_TechStoreCore Parsoya_ErpPricing Parsoya_InventoryGuard Parsoya_CheckoutObservability; do
+            grep -q "$module" /tmp/module-status.txt
+          done
+          bin/magento cache:flush
+          bin/magento indexer:reindex
+          bin/magento indexer:status

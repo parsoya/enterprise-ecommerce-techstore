@@ -6,6 +6,7 @@ This guide verifies the same learning path used in *Engineering Enterprise eComm
 
 ```bash
 python3 tools/validate_repository.py
+python3 tools/validate_book_references.py
 python3 -m unittest discover -s tests -v
 ```
 
@@ -61,6 +62,16 @@ bin/magento module:enable Parsoya_TechStoreCore Parsoya_ErpPricing \
 bin/magento setup:upgrade
 bin/magento cache:flush
 bin/magento setup:di:compile
+```
+
+For a clean Magento 2.4.8-p4 installation and the full GitHub workflow, follow [Magento Open Source Test Guide](magento-open-source-test-guide.md).
+
+Run the fast isolated module tests:
+
+```bash
+cd magento-tests
+composer install
+composer test
 ```
 
 ## 7. Test the enterprise behaviors

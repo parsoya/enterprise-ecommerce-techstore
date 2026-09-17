@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Book example: TS-PHP-01
 
 namespace Parsoya\TechStore\Catalog;
 

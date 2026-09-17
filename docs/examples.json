@@ -1,0 +1,10 @@
+[
+  {"id":"TS-LAMP-01","topic":"LAMP entry point","source":"lamp-app/public/index.php","test":"tests/test_repository.py"},
+  {"id":"TS-MVC-01","topic":"MVC application","source":"lamp-app/src/Application.php","test":"tests/test_repository.py"},
+  {"id":"TS-PHP-01","topic":"Product invariants","source":"lamp-app/src/Catalog/Product.php","test":"lamp-app/tests/ProductTest.php"},
+  {"id":"TS-MAG-01","topic":"Magento module anatomy","source":"magento/app/code/Parsoya/TechStoreCore/registration.php","test":"tests/test_repository.py"},
+  {"id":"TS-ERP-01","topic":"ERP price result","source":"magento/app/code/Parsoya/ErpPricing/Model/PriceResult.php","test":"magento-tests/tests/ErpPricing/PriceResultTest.php"},
+  {"id":"TS-ERP-02","topic":"ERP price provider","source":"magento/app/code/Parsoya/ErpPricing/Model/StubPriceProvider.php","test":"magento-tests/tests/ErpPricing/StubPriceProviderTest.php"},
+  {"id":"TS-INV-01","topic":"Inventory policy","source":"magento/app/code/Parsoya/InventoryGuard/Plugin/ProtectRestrictedSku.php","test":"magento-tests/tests/InventoryGuard/ProtectRestrictedSkuTest.php"},
+  {"id":"TS-OBS-01","topic":"Checkout correlation context","source":"magento/app/code/Parsoya/CheckoutObservability/Model/CorrelationContext.php","test":"magento-tests/tests/CheckoutObservability/CorrelationContextTest.php"}
+]

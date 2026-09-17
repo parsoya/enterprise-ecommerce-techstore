@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+// Book example: TS-ERP-02
 namespace Parsoya\ErpPricing\Model;
 use Parsoya\ErpPricing\Api\PriceProviderInterface;
 use Parsoya\ErpPricing\Api\Data\PriceResultInterface;
