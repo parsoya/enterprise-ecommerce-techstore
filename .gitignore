@@ -1,0 +1,11 @@
+/.env
+/vendor/
+/.phpunit.cache/
+/.idea/
+/.vscode/
+*.log
+.env
+vendor/
+.phpunit.cache/
+__pycache__/
+*.pyc

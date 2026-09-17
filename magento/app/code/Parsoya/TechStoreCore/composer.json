@@ -1,0 +1,1 @@
+{"name":"parsoya/module-tech-store-core","description":"Shared TechStore learning contracts","type":"magento2-module","version":"1.0.0","license":"MIT","authors":[{"name":"Rakesh Parsoya","email":"rakeshparsoya@gmail.com"}],"autoload":{"files":["registration.php"],"psr-4":{"Parsoya\\TechStoreCore\\":""}}}
