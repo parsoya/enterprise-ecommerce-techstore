@@ -8,6 +8,17 @@ Contact: **rakeshparsoya@gmail.com**
 
 The repository grows one fictional store from a small LAMP application into Magento-oriented enterprise modules. Every phase corresponds to a group of book chapters and preserves the same business vocabulary: products, prices, inventory, quotes, orders, integrations, and observability.
 
+## Published companion book
+
+**Parsoya, Rakeshkumar (2026).** *Engineering Enterprise eCommerce Systems: Building with Linux, PHP, Magento, Integrations and Production Architecture*. Zenodo. [https://doi.org/10.5281/zenodo.24693689](https://doi.org/10.5281/zenodo.24693689).
+
+- [Publication record and reader-edition PDF](https://zenodo.org/records/24693689)
+- [Author's ORCID record](https://orcid.org/0009-0005-2990-3013)
+- [Citation metadata](CITATION.cff)
+- [Companion publication page source](docs/index.html)
+
+The book was deposited on November 30, 2026; it is a technical book. The book is available under CC BY-NC-ND 4.0; the example code in this repository is separately licensed under MIT.
+
 ## Learning path
 
 | Phase | What you build | Book concepts |
