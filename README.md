@@ -15,7 +15,7 @@ The repository grows one fictional store from a small LAMP application into Mage
 - [Publication record and reader-edition PDF](https://zenodo.org/records/24693689)
 - [Author's ORCID record](https://orcid.org/0009-0005-2990-3013)
 - [Citation metadata](CITATION.cff)
-- [Companion publication page source](docs/index.html)
+- [Companion publication page](https://parsoya.github.io/enterprise-ecommerce-techstore/) ([source](docs/index.html))
 
 The book was deposited on November 30, 2026; it is a technical book. The book is available under CC BY-NC-ND 4.0; the example code in this repository is separately licensed under MIT.
 
